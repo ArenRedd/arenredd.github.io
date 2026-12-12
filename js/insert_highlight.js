@@ -61,6 +61,70 @@
     });
   });
 
+  // Upgrade code block copy & expand buttons to Sakuga VFX controls
+  const upgradeCodeControls = () => {
+    const tips = window.REIMU_CONFIG?.clipboard_tips || {};
+    const getLocalizedText = (config, defaultText) => {
+      if (typeof config === "string") return config;
+      if (typeof config === "object") {
+        const lang = document.documentElement.lang.toLowerCase();
+        const key = Object.keys(config).find((k) => k.toLowerCase() === lang);
+        if (key && config[key]) return config[key];
+      }
+      return defaultText;
+    };
+
+    _$$("figure.highlight").forEach((figure) => {
+      const rightWrap = figure.querySelector(".code-right-wrap");
+      if (!rightWrap || rightWrap.dataset.sakugaUpgraded) return;
+      rightWrap.dataset.sakugaUpgraded = "true";
+
+      const oldCopy = rightWrap.querySelector(".code-copy");
+      const oldExpand = rightWrap.querySelector(".code-expand");
+
+      if (oldCopy) {
+        oldCopy.style.display = "none";
+        const sakCopy = document.createElement("sakuga-copy");
+        sakCopy.setAttribute("compact", "");
+        sakCopy.setAttribute("label", "Copy");
+        sakCopy.getText = () => {
+          const codeElement = figure.querySelector("td.code");
+          let selectedText = codeElement?.innerText || "";
+          if (tips.copyright?.enable && selectedText.length >= tips.copyright?.count) {
+            selectedText += "\n\n" + (tips.copyright?.content ?? "");
+          }
+          return selectedText;
+        };
+        sakCopy.addEventListener("copy", () => {
+          window.sakugaNotify?.("Copied to clipboard!");
+        });
+        rightWrap.insertBefore(sakCopy, oldCopy);
+      }
+
+      if (oldExpand) {
+        oldExpand.style.display = "none";
+        const sakExpand = document.createElement("sakuga-button");
+        sakExpand.setAttribute("variant", "secondary");
+        sakExpand.setAttribute("compact", "");
+        const syncLabel = () => {
+          sakExpand.textContent = figure.classList.contains("code-closed") ? "Expand" : "Collapse";
+        };
+        syncLabel();
+        sakExpand.addEventListener("click", () => {
+          figure.classList.toggle("code-closed");
+          syncLabel();
+        });
+        rightWrap.appendChild(sakExpand);
+      }
+    });
+  };
+
+  if (window.SakugaBlogReady) {
+    window.SakugaBlogReady.then(upgradeCodeControls);
+  } else {
+    window.addEventListener("load", () => window.SakugaBlogReady?.then(upgradeCodeControls), { once: true });
+  }
+
   if (!window.ClipboardJS) {
     return;
   }

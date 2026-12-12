@@ -1,0 +1,198 @@
+/* Sakuga VFX integration & Theme.Reimu palette mapping */
+:root {
+  --sk-card: #ffffff;
+  --sk-ink: #1d1a4a;
+  --sk-dim: #6e6a94;
+  --sk-soft: var(--red-4, #ffd0d0);
+  --sk-pri: var(--red-2, #ff7c7c);
+  --sk-pri-ink: #1d1a4a;
+  --sk-acc: var(--red-1, #ff5252);
+  --sk-track: #e6d7dc;
+  --sk-on-pri: #ffffff;
+  --sk-sh: 5px 6px 0 var(--sk-soft);
+  --sk-btn-sh: 4px 5px 0 var(--sk-soft);
+  --sk-alt-sh: 3px 4px 0 var(--sk-soft);
+}
+
+[data-theme="dark"]:root {
+  --sk-card: #272b30;
+  --sk-ink: #f1effa;
+  --sk-dim: #a5aab8;
+  --sk-soft: #4e2b33;
+  --sk-pri: #ff7c7c;
+  --sk-pri-ink: #1b1d21;
+  --sk-acc: #ff5252;
+  --sk-track: #3a3f47;
+  --sk-on-pri: #1b1d21;
+  --sk-sh: 5px 6px 0 var(--sk-soft);
+  --sk-btn-sh: 4px 5px 0 var(--sk-soft);
+  --sk-alt-sh: 3px 4px 0 var(--sk-soft);
+}
+
+/* Header & Navigation Controls */
+#header-nav {
+  align-items: center;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+#sub-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sakuga-theme-seg {
+  flex-shrink: 0;
+}
+
+.sakuga-cmd-trigger {
+  flex-shrink: 0;
+}
+
+.sakuga-cmd-label-long {
+  display: inline;
+}
+
+@media screen and (max-width: 540px) {
+  #header-nav {
+    justify-content: space-between;
+    padding: 0 8px;
+  }
+  #sub-nav {
+    gap: 6px;
+  }
+  #nav-rss-link.nav-icon {
+    padding: 12px 6px;
+  }
+  .sakuga-cmd-label-long {
+    display: none;
+  }
+}
+
+/* Global Toast Host */
+sakuga-toast#sakuga-global-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 2147482900;
+  pointer-events: none;
+}
+
+sakuga-toast#sakuga-global-toast[open],
+sakuga-toast#sakuga-global-toast.active {
+  pointer-events: auto;
+}
+
+@media screen and (max-width: 540px) {
+  sakuga-toast#sakuga-global-toast {
+    left: 12px;
+    bottom: 16px;
+  }
+}
+
+/* Back-to-top Sakuga Button */
+.sidebar-top.sakuga-upgraded {
+  width: auto;
+  height: auto;
+  background: transparent;
+  box-shadow: none;
+  right: 24px;
+  bottom: 24px;
+}
+
+.sidebar-top.sakuga-upgraded::before,
+.sidebar-top.sakuga-upgraded .sidebar-top-taichi,
+.sidebar-top.sakuga-upgraded .arrow-up {
+  display: none;
+}
+
+/* Sidebar TOC / Author Segmented Control */
+.sidebar-btn-wrapper.sakuga-upgraded {
+  margin: 14px 0 8px;
+  padding: 0 8px;
+}
+
+/* Code Block Figcaption Controls */
+.code-figcaption {
+  height: auto;
+  min-height: 42px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  gap: 8px;
+}
+
+.code-right-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Post Reading Progress Card */
+.sakuga-reading-card {
+  margin: 28px 0 18px;
+  padding: 16px 18px 20px;
+  border: 2px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-wrap);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  overflow: visible;
+}
+
+.sakuga-reading-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--red-1);
+  margin-bottom: 18px;
+}
+
+.sakuga-reading-card sakuga-progress {
+  --sk-progress-width: min(320px, 100%);
+}
+
+/* Archive / Tag / Category Filter Bar */
+.sakuga-archive-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--color-border);
+}
+
+.sakuga-archive-bar sakuga-select {
+  min-width: 240px;
+  max-width: 100%;
+  flex: 1 1 240px;
+}
+
+.sakuga-archive-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+/* Crowd Footer Button Upgrades */
+.crowd-footer__pause.sakuga-btn-host {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.crowd-footer__top-link.sakuga-btn-host {
+  padding: 0;
+}
+
+/* Prevent horizontal scroll from Sakuga shadows on 390px mobile without hijacking viewport scroll */
+#container {
+  overflow-x: clip;
+}

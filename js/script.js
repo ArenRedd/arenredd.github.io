@@ -81,7 +81,11 @@ window.throttle = (func, limit) => {
     const isAuto = config === "auto";
     const isDark = config === "true" || (isAuto && osMode);
 
-    document.documentElement.setAttribute("data-theme", isDark ? "dark" : null);
+    if (isDark) {
+      document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
     localStorage.setItem("dark_mode", config);
 
     themeButton.id = `nav-${
@@ -98,6 +102,7 @@ window.throttle = (func, limit) => {
       })
     );
   }
+  window.reimuSetTheme = setTheme;
   const savedMode =
     localStorage.getItem("dark_mode") ||
     document.documentElement.getAttribute("data-theme-mode") ||
@@ -259,3 +264,10 @@ var safeImport = async (url, integrity) => {
 
   return module;
 };
+
+if (!document.querySelector('script[data-sakuga-blog]')) {
+  const sakugaBlogScript = document.createElement("script");
+  sakugaBlogScript.src = "/js/sakuga-blog.js";
+  sakugaBlogScript.dataset.sakugaBlog = "true";
+  document.body.appendChild(sakugaBlogScript);
+}
