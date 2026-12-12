@@ -12,6 +12,7 @@
   --sk-sh: 5px 6px 0 var(--sk-soft);
   --sk-btn-sh: 4px 5px 0 var(--sk-soft);
   --sk-alt-sh: 3px 4px 0 var(--sk-soft);
+  --sk-divider-ink: #1d1a4a;
 }
 
 [data-theme="dark"]:root {
@@ -27,6 +28,7 @@
   --sk-sh: 5px 6px 0 var(--sk-soft);
   --sk-btn-sh: 4px 5px 0 var(--sk-soft);
   --sk-alt-sh: 3px 4px 0 var(--sk-soft);
+  --sk-divider-ink: color-mix(in srgb, var(--red-2, #ff7c7c) 76%, transparent);
 }
 
 /* Header & Navigation Controls */
@@ -53,6 +55,28 @@
 
 .sakuga-cmd-label-long {
   display: inline;
+}
+
+@media screen and (max-width: 960px) {
+  #header-nav {
+    justify-content: space-between;
+    padding: 0 10px;
+  }
+  .main-nav-link-wrap {
+    padding: 0 4px !important;
+  }
+  .main-nav-link {
+    padding: 18px 6px !important;
+    font-size: 14px;
+    letter-spacing: 0.4px;
+  }
+  .main-nav-icon {
+    font-size: 18px !important;
+    padding: 12px 2px !important;
+  }
+  .sakuga-cmd-label-long {
+    display: none;
+  }
 }
 
 @media screen and (max-width: 540px) {
@@ -144,9 +168,11 @@ sakuga-toast#sakuga-global-toast.active {
 }
 
 .sakuga-reading-title {
-  font-size: 0.82rem;
+  font-family: "M Udar", "Mulish", -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-style: italic;
+  font-size: 0.95rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--red-1);
   margin-bottom: 18px;
@@ -154,6 +180,33 @@ sakuga-toast#sakuga-global-toast.active {
 
 .sakuga-reading-card sakuga-progress {
   --sk-progress-width: min(320px, 100%);
+}
+
+.sakuga-reading-card sakuga-progress::part(label) {
+  font-family: "M Udar", "Avenir Next", -apple-system, "Segoe UI", sans-serif;
+  font-style: italic;
+  font-size: 19px;
+  letter-spacing: 0.03em;
+}
+
+sakuga-button:not([compact])::part(button),
+sakuga-button.sakuga-cmd-trigger::part(button) {
+  font-family: "M Udar", "Avenir Next", "Nunito", -apple-system, "Segoe UI", system-ui, sans-serif;
+  font-style: italic;
+  letter-spacing: 0.03em;
+}
+
+manga-divider.sakuga-article-hr {
+  box-sizing: border-box;
+  width: calc(100% - 72px);
+  margin: 12px 36px;
+}
+
+@media screen and (max-width: 767px) {
+  manga-divider.sakuga-article-hr {
+    width: calc(100% - 32px);
+    margin: 12px 16px;
+  }
 }
 
 /* Archive / Tag / Category Filter Bar */

@@ -13,9 +13,16 @@
     "/js/sakuga-vfx/progress.js",
     "/js/sakuga-vfx/tabs.js",
     "/js/sakuga-vfx/command.js",
+    "/js/sakuga-vfx/divider.js",
   ];
 
   // Load CSS once
+  if (!document.querySelector('link[href="/css/m-udar.css"]')) {
+    const fontLink = document.createElement("link");
+    fontLink.rel = "stylesheet";
+    fontLink.href = "/css/m-udar.css";
+    document.head.appendChild(fontLink);
+  }
   if (!document.querySelector('link[href="/css/sakuga-blog.css"]')) {
     const link = document.createElement("link");
     link.rel = "stylesheet";
@@ -384,7 +391,31 @@
       pre.parentNode.insertBefore(wrap, pre);
     });
 
-    // 5. Upgrade Crowd Footer buttons if present
+    // 5. Procedural dry-brush ink dividers (<manga-divider>)
+    document.querySelectorAll(".article-inner > .hr-line").forEach((el) => {
+      if (el.dataset.mangaUpgraded) return;
+      el.dataset.mangaUpgraded = "true";
+      const div = document.createElement("manga-divider");
+      div.className = "sakuga-article-hr";
+      div.setAttribute("label", "ENTRY");
+      el.replaceWith(div);
+    });
+
+    document.querySelectorAll(".article-entry hr, .post-content hr").forEach((hr) => {
+      if (hr.dataset.mangaUpgraded) return;
+      hr.dataset.mangaUpgraded = "true";
+      const div = document.createElement("manga-divider");
+      hr.replaceWith(div);
+    });
+
+    const footerLine = document.querySelector("#footer .footer-line");
+    if (footerLine && !footerLine.dataset.mangaUpgraded) {
+      footerLine.dataset.mangaUpgraded = "true";
+      const div = document.createElement("manga-divider");
+      footerLine.replaceWith(div);
+    }
+
+    // 6. Upgrade Crowd Footer buttons if present
     upgradeCrowdFooter();
   };
 
